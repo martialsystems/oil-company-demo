@@ -199,6 +199,7 @@ def footer():
   </div>
 </footer>
 <script>{JS}</script>
+<script src="{ROOT}/scroll-nav.js" defer></script>
 <script>
 (function(){{
   var p=document.querySelector(".locale-panel");
@@ -544,11 +545,11 @@ def investors():
           <tr><th>Measure</th><th class="num">Q3 {YEAR}</th><th class="num">Q3 2025</th></tr>
         </thead>
         <tbody>
-          <tr><td>Revenue</td><td class="num">$14.6 billion</td><td class="num">$13.9 billion</td></tr>
-          <tr><td>Net income</td><td class="num">$2.1 billion</td><td class="num">$1.9 billion</td></tr>
-          <tr><td>Cash from operations</td><td class="num">$4.0 billion</td><td class="num">$3.7 billion</td></tr>
-          <tr><td>Capital spending</td><td class="num">$2.4 billion</td><td class="num">$2.2 billion</td></tr>
-          <tr><td>Dividend declared</td><td class="num">$0.42 a share</td><td class="num">$0.40 a share</td></tr>
+          <tr><td>Revenue</td><td class="num"><span class="amt-full">$14.6 billion</span><span class="amt-short">$14.6B</span></td><td class="num"><span class="amt-full">$13.9 billion</span><span class="amt-short">$13.9B</span></td></tr>
+          <tr><td>Net income</td><td class="num"><span class="amt-full">$2.1 billion</span><span class="amt-short">$2.1B</span></td><td class="num"><span class="amt-full">$1.9 billion</span><span class="amt-short">$1.9B</span></td></tr>
+          <tr><td>Cash from operations</td><td class="num"><span class="amt-full">$4.0 billion</span><span class="amt-short">$4.0B</span></td><td class="num"><span class="amt-full">$3.7 billion</span><span class="amt-short">$3.7B</span></td></tr>
+          <tr><td>Capital spending</td><td class="num"><span class="amt-full">$2.4 billion</span><span class="amt-short">$2.4B</span></td><td class="num"><span class="amt-full">$2.2 billion</span><span class="amt-short">$2.2B</span></td></tr>
+          <tr><td>Dividend declared</td><td class="num"><span class="amt-full">$0.42 a share</span><span class="amt-short">$0.42</span></td><td class="num"><span class="amt-full">$0.40 a share</span><span class="amt-short">$0.40</span></td></tr>
         </tbody>
       </table>
     </div>

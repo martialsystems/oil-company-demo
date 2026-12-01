@@ -6,7 +6,9 @@
   var localePanel = document.querySelector(".locale-panel");
 
   function setHeadH() {
-    if (head) document.documentElement.style.setProperty("--head-h", head.offsetHeight + "px");
+    if (head) var h = head.offsetHeight;
+    document.documentElement.style.setProperty("--head-h", h + "px");
+    document.documentElement.style.setProperty("--header-h", (h + 8) + "px");
   }
   setHeadH();
   window.addEventListener("resize", setHeadH);

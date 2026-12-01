@@ -55,8 +55,9 @@ a:hover{color:var(--accent-2)}
 .demo-note a{color:#c9d3da;white-space:nowrap}
 
 /* Header */
-html{scroll-padding-top:var(--sticky-offset, 8.25rem)}
-[id]{scroll-margin-top:var(--sticky-offset, 8.25rem)}
+html{scroll-padding-top:var(--header-h, var(--head-h, 7rem))}
+/* id on a padded .sec: pull the heading, not the 80px pad, under the bar */
+.sec[id]{scroll-margin-top:-80px}
 .site-head{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
 .head-bar{
   display:flex;align-items:center;gap:20px;
@@ -188,11 +189,11 @@ body.nav-open{overflow:hidden}
   display:flex;align-items:center;gap:22px;
   padding:11px 0;overflow-x:auto;white-space:nowrap;
 }
-.ticker .inner{width:min(100% - 40px,var(--wide));margin-inline:auto;display:flex;align-items:center;gap:22px}
+.ticker .inner{width:min(100% - 40px,var(--wide));margin-inline:auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 22px}
 .ticker .sym{font-weight:700;color:#fff;letter-spacing:.08em}
 .ticker .px{color:#fff;font-variant-numeric:tabular-nums}
 .ticker .up{color:#8fd4a8;font-variant-numeric:tabular-nums}
-.ticker .note{margin-left:auto;font-size:11px;color:#8b97a0;white-space:normal;max-width:34ch;text-align:right}
+.ticker .note{font-size:11px;color:#8b97a0;white-space:normal;max-width:34ch;text-align:left}
 
 /* Sections */
 .sec{padding:80px 0}
@@ -263,7 +264,12 @@ body.nav-open{overflow:hidden}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:650}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt-short{display:none}
+@media (max-width:1099px){
+  .amt-full{display:none}
+  .amt-short{display:inline}
+}
 .reports{list-style:none;margin:0;padding:0}
 .reports li{border-top:1px solid var(--line)}
 .reports a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;text-decoration:none;color:var(--ink);font-weight:600}
@@ -380,6 +386,9 @@ textarea{min-height:120px;resize:vertical}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+/* Space so a last-section hash can still reach the sticky bar */
+main{padding-bottom:min(40vh,24rem)}
 </style>
 <link rel="preload" as="image" type="image/avif" href="/oil-company-demo/img/twilight-1920.avif" imagesrcset="/oil-company-demo/img/twilight-1920.avif 1920w, /oil-company-demo/img/twilight-1280.avif 1280w, /oil-company-demo/img/twilight-800.avif 800w" imagesizes="100vw" fetchpriority="high">
 
@@ -486,7 +495,9 @@ textarea{min-height:120px;resize:vertical}
   var localePanel = document.querySelector(".locale-panel");
 
   function setHeadH() {
-    if (head) document.documentElement.style.setProperty("--head-h", head.offsetHeight + "px");
+    if (head) var h = head.offsetHeight;
+    document.documentElement.style.setProperty("--head-h", h + "px");
+    document.documentElement.style.setProperty("--header-h", (h + 8) + "px");
   }
   setHeadH();
   window.addEventListener("resize", setHeadH);
@@ -593,6 +604,7 @@ textarea{min-height:120px;resize:vertical}
   });
 })();
 </script>
+<script src="/oil-company-demo/scroll-nav.js" defer></script>
 <script>
 (function(){
   var p=document.querySelector(".locale-panel");
