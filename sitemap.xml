@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://martialsystems.github.io/oil-company-demo/</loc></url>
-  <url><loc>https://martialsystems.github.io/oil-company-demo/operations.html</loc></url>
-  <url><loc>https://martialsystems.github.io/oil-company-demo/safety.html</loc></url>
-  <url><loc>https://martialsystems.github.io/oil-company-demo/careers.html</loc></url>
-  <url><loc>https://martialsystems.github.io/oil-company-demo/contact.html</loc></url>
+  <url><loc>https://martialsystems.github.io/oil-company-demo/what-we-do/</loc></url>
+  <url><loc>https://martialsystems.github.io/oil-company-demo/what-we-do/upstream.html</loc></url>
+  <url><loc>https://martialsystems.github.io/oil-company-demo/what-we-do/products.html</loc></url>
+  <url><loc>https://martialsystems.github.io/oil-company-demo/sustainability/</loc></url>
+  <url><loc>https://martialsystems.github.io/oil-company-demo/investors/</loc></url>
+  <url><loc>https://martialsystems.github.io/oil-company-demo/newsroom/</loc></url>
+  <url><loc>https://martialsystems.github.io/oil-company-demo/careers/</loc></url>
+  <url><loc>https://martialsystems.github.io/oil-company-demo/about/</loc></url>
+  <url><loc>https://martialsystems.github.io/oil-company-demo/credits/</loc></url>
 </urlset>

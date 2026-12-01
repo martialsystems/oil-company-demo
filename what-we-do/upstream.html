@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upstream | Harrow Basin Energy</title>
+<meta name="description" content="Permian Basin, Gulf of Mexico, and international oil and gas production. Fictional company, sample figures.">
+<link rel="canonical" href="https://martialsystems.github.io/oil-company-demo/what-we-do/upstream.html">
+<link rel="icon" href="/oil-company-demo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/oil-company-demo/apple-touch-icon.png">
+<meta name="theme-color" content="#08131c">
+<style>:root{
+  --ink:#121a22;
+  --ink-2:#2a3540;
+  --muted:#5c6973;
+  --line:#d7dde3;
+  --paper:#fff;
+  --band:#f2f4f6;
+  --navy:#08131c;
+  --navy-2:#10202c;
+  --accent:#8f2f14;
+  --accent-2:#b84a28;
+  --up:#2a7a4f;
+  --max:1180px;
+  --wide:1360px;
+  --font:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{
+  font:16px/1.5 var(--font);
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-text-size-adjust:100%;
+}
+img{max-width:100%;height:auto;display:block;border:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+.wrap{width:min(100% - 40px,var(--max));margin-inline:auto}
+.wrap-wide{width:min(100% - 40px,var(--wide));margin-inline:auto}
+
+/* Demo note */
+.demo-note{
+  background:#05090d;
+  color:#9aa6b0;
+  font-size:12px;
+  line-height:1.4;
+  padding:7px 20px;
+  text-align:center;
+}
+.demo-note a{color:#c9d3da;white-space:nowrap}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
+.head-bar{
+  display:flex;align-items:center;gap:20px;
+  width:min(100% - 32px,var(--wide));
+  margin-inline:auto;
+  min-height:72px;
+}
+.brand{
+  display:flex;flex-direction:column;justify-content:center;
+  text-decoration:none;color:#fff;flex:0 0 auto;line-height:1.05;
+  padding:8px 0;
+}
+.brand:hover{color:#fff}
+.brand b{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.brand span{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#b7c3cc}
+.menu-btn{
+  display:none;margin-left:auto;background:transparent;color:#fff;border:1px solid #3a4b58;
+  padding:8px 12px;font:12px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+}
+.nav{display:flex;align-items:stretch;margin-left:12px;flex:1}
+.nav-item{position:relative}
+.nav-top{
+  display:flex;align-items:center;gap:6px;
+  background:none;border:0;color:#e8eef2;cursor:pointer;
+  font:15px/1 var(--font);padding:26px 14px;
+  text-decoration:none;
+}
+a.nav-top:hover,.nav-item:hover>.nav-top,.nav-item.open>.nav-top,
+.nav-top[aria-current="page"],.nav-top[aria-expanded="true"]{color:#fff}
+.nav-top .chev{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.nav-item.open .chev{transform:rotate(225deg);margin-top:2px}
+.mega{
+  display:none;position:absolute;left:0;top:100%;
+  background:#fff;color:var(--ink);
+  min-width:520px;padding:28px 32px;box-shadow:0 16px 40px rgba(8,19,28,.18);
+  border-top:3px solid var(--accent);
+  z-index:50;
+}
+.nav-item.open>.mega,.nav-item:focus-within>.mega{display:grid}
+@media (hover:hover) and (min-width:1100px){
+  .nav-item:hover>.mega{display:grid}
+}
+.mega{grid-template-columns:200px 1fr;gap:28px;align-items:start}
+.mega-feat p{margin:10px 0 0;font-size:14px;color:var(--ink-2)}
+.mega-feat img{width:100%;height:120px;object-fit:cover}
+.mega ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mega a{display:block;padding:8px 0;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+.mega a:hover{color:var(--accent)}
+.mega a small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+
+.head-tools{margin-left:auto;display:flex;align-items:center;gap:8px;position:relative}
+.locale{
+  background:transparent;color:#c5d0d8;border:1px solid #3a4b58;
+  font:12px/1 var(--font);padding:8px 10px;cursor:pointer;
+}
+.locale-panel{
+  display:none;position:absolute;right:0;top:calc(100% + 8px);
+  background:#fff;color:var(--ink);padding:14px 16px;width:240px;
+  box-shadow:0 12px 28px rgba(8,19,28,.18);font-size:13px;
+}
+.locale-panel.open{display:block}
+
+body.nav-open{overflow:hidden}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;background:var(--navy);
+  min-height:min(86vh,720px);display:flex;align-items:flex-end;
+}
+.hero.page{min-height:min(52vh,420px)}
+.hero .bg, .hero .bg img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.hero .bg picture{position:absolute;inset:0;display:block;width:100%;height:100%}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,19,28,.28) 0%,rgba(8,19,28,.12) 42%,rgba(8,19,28,.78) 100%);
+}
+.hero-inner{position:relative;z-index:1;width:min(100% - 40px,var(--max));margin:0 auto;padding:0 0 72px}
+.hero.page .hero-inner{padding-bottom:56px}
+.kicker{
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:650;
+  margin:0 0 12px;color:#d5dde3;
+}
+.hero h1{
+  font-size:clamp(2.25rem,5.6vw,4.5rem);
+  line-height:1.05;font-weight:600;letter-spacing:-.03em;
+  margin:0 0 .35em;max-width:16ch;
+}
+.hero .lead{font-size:1.125rem;max-width:42ch;margin:0;color:#e8eef2}
+.hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 18px;font:600 14px/1 var(--font);
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+}
+.btn.light{background:#fff;color:var(--navy)}
+.btn.light:hover{background:#e8eef2;color:var(--navy)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--navy)}
+.btn.solid{background:var(--navy);color:#fff}
+.btn.solid:hover{background:#163044;color:#fff}
+.btn.line{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn.line:hover{background:var(--navy);color:#fff}
+
+/* Ticker */
+.ticker{
+  background:#05090d;color:#c5d0d8;font-size:13px;
+  display:flex;align-items:center;gap:22px;
+  padding:11px 0;overflow-x:auto;white-space:nowrap;
+}
+.ticker .inner{width:min(100% - 40px,var(--wide));margin-inline:auto;display:flex;align-items:center;gap:22px}
+.ticker .sym{font-weight:700;color:#fff;letter-spacing:.08em}
+.ticker .px{color:#fff;font-variant-numeric:tabular-nums}
+.ticker .up{color:#8fd4a8;font-variant-numeric:tabular-nums}
+.ticker .note{margin-left:auto;font-size:11px;color:#8b97a0;white-space:normal;max-width:34ch;text-align:right}
+
+/* Sections */
+.sec{padding:80px 0}
+.sec.band{background:var(--band)}
+.sec.navy{background:var(--navy);color:#fff}
+.sec h2{
+  font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.15;
+  letter-spacing:-.025em;font-weight:600;margin:0 0 28px;
+}
+.sec .intro{max-width:46ch;margin:0 0 36px;color:var(--ink-2);font-size:1.05rem}
+.sec.navy .intro{color:#c9d3da}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head .more{font-weight:600;text-decoration:none;color:var(--accent)}
+
+/* Tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{
+  position:relative;color:#fff;min-height:340px;overflow:hidden;
+  display:flex;align-items:flex-end;text-decoration:none;
+  background:var(--navy);
+}
+.tile:hover{color:#fff}
+.tile .bg, .tile img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.tile picture{position:absolute;inset:0;display:block;width:100%;height:100%}
+.tile::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,19,28,.05) 30%,rgba(8,19,28,.82) 100%);
+}
+.tile-body{position:relative;z-index:1;padding:22px 22px 24px}
+.tile h3{margin:0 0 6px;font-size:1.45rem;letter-spacing:-.02em;font-weight:600}
+.tile p{margin:0;font-size:14px;color:#dce3e8}
+.tile .go{display:inline-block;margin-top:12px;font-size:13px;font-weight:650;letter-spacing:.04em}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #2a3c4a}
+.stat{padding:28px 8px 8px 0;border-right:1px solid #2a3c4a}
+.stat:last-child{border-right:0;padding-right:0}
+.stat b{display:block;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.03em;font-weight:600;color:#fff}
+.stat span{display:block;margin-top:6px;color:#b7c3cc;font-size:14px}
+.caption{margin:18px 0 0;font-size:12px;color:#8b97a0}
+
+/* News grid */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px}
+.news a{text-decoration:none;color:var(--ink);display:block}
+.news a:hover h3{color:var(--accent)}
+.news img{width:100%;height:180px;object-fit:cover;background:var(--band)}
+.news time{display:block;margin:12px 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.news h3{margin:0;font-size:1.15rem;letter-spacing:-.02em;line-height:1.3;font-weight:600}
+
+/* Mid band */
+.band-photo{position:relative;color:#fff;min-height:420px;display:flex;align-items:flex-end;background:var(--navy)}
+.band-photo .bg,.band-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band-photo picture{position:absolute;inset:0;display:block;width:100%;height:100%}
+.band-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,19,28,.78) 0%,rgba(8,19,28,.28) 70%)}
+.band-photo .inner{position:relative;z-index:1;width:min(100% - 40px,var(--max));margin:0 auto;padding:64px 0}
+.band-photo h2{max-width:16ch;margin:0 0 12px}
+.band-photo p{max-width:38ch;margin:0;color:#e8eef2}
+
+/* Cards / lists */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.fact{border-top:2px solid var(--navy);padding-top:12px}
+.fact b{display:block;font-size:1.05rem}
+.fact span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:650}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.reports{list-style:none;margin:0;padding:0}
+.reports li{border-top:1px solid var(--line)}
+.reports a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;text-decoration:none;color:var(--ink);font-weight:600}
+.reports a:hover{color:var(--accent)}
+.reports small{font-weight:400;color:var(--muted)}
+
+/* Jobs */
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:1.4fr 1fr auto;gap:12px;align-items:center}
+.jobs b{font-size:1.05rem}
+.jobs span{color:var(--muted);font-size:14px}
+
+/* Forms */
+form{display:grid;gap:12px;max-width:520px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,textarea{
+  font:16px/1.4 var(--font);padding:10px 12px;border:1px solid #b7c0c7;border-radius:0;width:100%;
+  background:#fff;color:var(--ink);
+}
+textarea{min-height:120px;resize:vertical}
+.ok{display:none;padding:14px 16px;background:#e8f4ec;border-left:3px solid var(--up)}
+.note{font-size:13px;color:var(--muted)}
+
+/* Contact strip */
+.office{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.office h3{margin:0 0 8px;font-size:1.1rem}
+.office p{margin:0 0 8px}
+
+/* Footer */
+.site-foot{background:var(--navy);color:#c5d0d8;padding:56px 0 28px;font-size:14px}
+.foot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;width:min(100% - 40px,var(--wide));margin:0 auto 40px}
+.site-foot h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:0 0 12px;font-weight:650}
+.site-foot ul{list-style:none;margin:0;padding:0}
+.site-foot li{margin:0 0 8px}
+.site-foot a{color:#c5d0d8;text-decoration:underline;text-underline-offset:2px}
+.site-foot a:hover{color:#fff}
+.foot-base{
+  width:min(100% - 40px,var(--wide));margin:0 auto;
+  border-top:1px solid #243444;padding-top:20px;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-size:12px;color:#8b97a0;
+}
+.foot-base a{color:#c5d0d8}
+
+/* Credits */
+.credits dt{font-weight:650;margin:18px 0 4px}
+.credits dd{margin:0 0 4px;color:var(--ink-2)}
+.muted{color:var(--muted)}
+
+/* Release block */
+.release{padding:20px 0;border-top:1px solid var(--line)}
+.release time{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:650;margin-bottom:6px}
+.release h3{margin:0 0 8px;font-size:1.2rem;letter-spacing:-.02em}
+.release p{margin:0;color:var(--ink-2);max-width:62ch}
+
+/* Mobile nav */
+@media (max-width:1099px){
+  .menu-btn{display:inline-flex}
+  .head-tools{display:none}
+  .nav{
+    display:none;position:fixed;inset:auto 0 0 0;top:var(--head-h,108px);
+    background:var(--navy-2);flex-direction:column;align-items:stretch;
+    margin:0;padding:8px 0 40px;overflow:auto;z-index:45;
+  }
+  body.nav-open .nav{display:flex}
+  .nav-item{border-bottom:1px solid #243444}
+  .nav-top{width:100%;justify-content:space-between;padding:16px 22px;font-size:16px}
+  .mega{
+    position:static;display:none;min-width:0;padding:0 22px 16px;background:transparent;color:#fff;
+    box-shadow:none;border:0;grid-template-columns:1fr;
+  }
+  .nav-item.open>.mega{display:grid}
+  .mega-feat{display:none}
+  .mega a{color:#e8eef2;border-color:#243444}
+  .mega a small{color:#9aa6b0}
+  .tiles,.news,.stats,.split,.foot-grid,.facts,.office{grid-template-columns:1fr}
+  .jobs li{grid-template-columns:1fr;gap:4px}
+  .hero-inner{padding-bottom:48px}
+  .tile{min-height:280px}
+  .ticker .note{display:none}
+  .stat{border-right:0;border-bottom:1px solid #2a3c4a;padding:20px 0}
+}
+@media (min-width:700px) and (max-width:1099px){
+  .tiles,.news,.stats,.facts,.office{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr 1fr}
+  .news a:nth-child(3){grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="demo-note">Fictional company · website concept. <a href="/oil-company-demo/credits/">Photo credits</a></div>
+  <div class="head-bar">
+    <a class="brand" href="/oil-company-demo/"><b>Harrow Basin</b><span>Energy</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Primary"><div class="nav-item">
+  <button class="nav-top" type="button" aria-expanded="false" aria-current="page">What we do<span class="chev" aria-hidden="true"></span></button>
+  <div class="mega">
+    <div class="mega-feat"><picture>
+<source type="image/avif" srcset="/oil-company-demo/img/channel-640.avif 640w" sizes="200px">
+<source type="image/webp" srcset="/oil-company-demo/img/channel-640.webp 640w" sizes="200px">
+<img src="/oil-company-demo/img/channel-640.webp" alt="Storage tanks and docks on the Houston Ship Channel." width="640" height="427" loading="lazy" decoding="async">
+</picture>
+      <p>Storage tanks and docks on the Houston Ship Channel.</p>
+    </div>
+    <ul><li><a href="/oil-company-demo/what-we-do/">Overview<small>The main lines of the company.</small></a></li>
+<li><a href="/oil-company-demo/what-we-do/upstream.html">Upstream<small>Oil and gas production onshore and offshore.</small></a></li>
+<li><a href="/oil-company-demo/what-we-do/products.html">Products<small>Fuels, feedstocks, and LNG from the Gulf Coast.</small></a></li></ul>
+  </div>
+</div><div class="nav-item"><a class="nav-top" href="/oil-company-demo/sustainability/">Sustainability</a></div><div class="nav-item"><a class="nav-top" href="/oil-company-demo/investors/">Investors</a></div><div class="nav-item"><a class="nav-top" href="/oil-company-demo/newsroom/">News</a></div><div class="nav-item"><a class="nav-top" href="/oil-company-demo/careers/">Careers</a></div><div class="nav-item">
+  <button class="nav-top" type="button" aria-expanded="false">About<span class="chev" aria-hidden="true"></span></button>
+  <div class="mega">
+    <div class="mega-feat"><picture>
+<source type="image/avif" srcset="/oil-company-demo/img/dusk-640.avif 640w" sizes="200px">
+<source type="image/webp" srcset="/oil-company-demo/img/dusk-640.webp 640w" sizes="200px">
+<img src="/oil-company-demo/img/dusk-640.webp" alt="Houston, where the company is based." width="640" height="427" loading="lazy" decoding="async">
+</picture>
+      <p>Houston, where the company is based.</p>
+    </div>
+    <ul><li><a href="/oil-company-demo/about/">The company<small>History, offices, and how to reach us.</small></a></li>
+<li><a href="/oil-company-demo/about/#contact">Contact<small>Headquarters, phones, and a message form.</small></a></li>
+<li><a href="/oil-company-demo/credits/">Photo credits<small>Licences for the photographs on this site.</small></a></li></ul>
+  </div>
+</div></nav>
+    <div class="head-tools">
+      <button class="locale" type="button" aria-expanded="false" aria-haspopup="true">United States · English</button>
+      <div class="locale-panel">This demo is published in English only. The country and language control is here to show how a corporate header is usually laid out.</div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero page"><div class="bg"><picture>
+<source type="image/avif" srcset="/oil-company-demo/img/midland-1920.avif 1920w, /oil-company-demo/img/midland-1280.avif 1280w, /oil-company-demo/img/midland-800.avif 800w" sizes="100vw">
+<source type="image/webp" srcset="/oil-company-demo/img/midland-1920.webp 1920w, /oil-company-demo/img/midland-1280.webp 1280w, /oil-company-demo/img/midland-800.webp 800w" sizes="100vw">
+<img src="/oil-company-demo/img/midland-1920.webp" alt="" width="1920" height="960" fetchpriority="high" decoding="async">
+</picture></div><div class="hero-inner"><p class="kicker">What we do</p><h1>Upstream</h1><p class="lead">We produce oil and gas onshore in West Texas and offshore in the Gulf of Mexico. We also hold smaller positions in four other countries.</p></div></section>
+<section class="sec">
+  <div class="wrap">
+    <p class="intro">Sample production is 1.8 million barrels of oil equivalent a day, about two-thirds oil. The names of fields and countries below are fictional, except for the Permian Basin and the Gulf of Mexico, which are real places used here only as a setting.</p>
+    <div class="tiles">
+      
+<a class="tile" href="/oil-company-demo/what-we-do/upstream.html#permian">
+  <span class="bg"><picture>
+<source type="image/avif" srcset="/oil-company-demo/img/andrews-960.avif 960w, /oil-company-demo/img/andrews-640.avif 640w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw">
+<source type="image/webp" srcset="/oil-company-demo/img/andrews-960.webp 960w, /oil-company-demo/img/andrews-640.webp 640w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw">
+<img src="/oil-company-demo/img/andrews-960.webp" alt="" width="960" height="640" loading="lazy" decoding="async">
+</picture></span>
+  <span class="tile-body">
+    <h3>Permian Basin</h3>
+    <p>Reed House Draw and Watchman Flats in the Delaware Basin, and South Pencilweed in the Midland Basin.</p>
+    <span class="go">Read more</span>
+  </span>
+</a>
+      
+<a class="tile" href="/oil-company-demo/what-we-do/upstream.html#gulf">
+  <span class="bg"><picture>
+<source type="image/avif" srcset="/oil-company-demo/img/offshore-960.avif 960w, /oil-company-demo/img/offshore-640.avif 640w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw">
+<source type="image/webp" srcset="/oil-company-demo/img/offshore-960.webp 960w, /oil-company-demo/img/offshore-640.webp 640w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw">
+<img src="/oil-company-demo/img/offshore-960.webp" alt="" width="960" height="640" loading="lazy" decoding="async">
+</picture></span>
+  <span class="tile-body">
+    <h3>Gulf of Mexico</h3>
+    <p>Shelf and deepwater production, run from our Houston office.</p>
+    <span class="go">Read more</span>
+  </span>
+</a>
+      
+<a class="tile" href="/oil-company-demo/what-we-do/upstream.html#international">
+  <span class="bg"><picture>
+<source type="image/avif" srcset="/oil-company-demo/img/holly-960.avif 960w, /oil-company-demo/img/holly-640.avif 640w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw">
+<source type="image/webp" srcset="/oil-company-demo/img/holly-960.webp 960w, /oil-company-demo/img/holly-640.webp 640w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw">
+<img src="/oil-company-demo/img/holly-960.webp" alt="" width="960" height="640" loading="lazy" decoding="async">
+</picture></span>
+  <span class="tile-body">
+    <h3>Outside the United States</h3>
+    <p>Sample positions in four countries. These are not real assets.</p>
+    <span class="go">Read more</span>
+  </span>
+</a>
+    </div>
+  </div>
+</section>
+<section class="sec band" id="permian">
+  <div class="wrap split">
+    <div>
+      <h2>Permian Basin</h2>
+      <p>This is still where most of the oil comes from. The company began here in 1987. We drill, complete, and operate our own wells, and we take care of the water that comes up with the oil.</p>
+      <p>Reed House Draw and Watchman Flats sit in the Delaware Basin. South Pencilweed is in the Midland Basin. All three names are made up for this site.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>1.1 million boe/d</b><span>Sample net Permian production</span></div>
+      <div class="fact"><b>~70% oil</b><span>The rest is natural gas and NGLs</span></div>
+      <div class="fact"><b>Calder Flat, Texas</b><span>Field office in the town where the company started</span></div>
+      <div class="fact"><b>Sample figures</b><span>Not live field data</span></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="gulf">
+  <div class="wrap split">
+    <div>
+      <h2>Gulf of Mexico</h2>
+      <p>Offshore production is a smaller share of the total, but it is a regular part of the company. Platforms are run from Houston. The photographs on this page are of real platforms used under license; they are not Harrow Basin facilities.</p>
+    </div>
+    <div><picture>
+<source type="image/avif" srcset="/oil-company-demo/img/holly-1920.avif 1920w, /oil-company-demo/img/holly-1280.avif 1280w, /oil-company-demo/img/holly-800.avif 800w" sizes="(min-width: 1100px) 50vw, 100vw">
+<source type="image/webp" srcset="/oil-company-demo/img/holly-1920.webp 1920w, /oil-company-demo/img/holly-1280.webp 1280w, /oil-company-demo/img/holly-800.webp 800w" sizes="(min-width: 1100px) 50vw, 100vw">
+<img src="/oil-company-demo/img/holly-1920.webp" alt="An offshore production platform on open water." width="1920" height="960" loading="lazy" decoding="async">
+</picture></div>
+  </div>
+</section>
+<section class="sec band" id="international">
+  <div class="wrap">
+    <h2>Outside the United States</h2>
+    <p class="intro">Sample positions are listed for this demo. None of these are real Harrow Basin assets, and the company itself is fictional.</p>
+    <div class="facts">
+      <div class="fact"><b>North Sea</b><span>A minority interest in a producing field</span></div>
+      <div class="fact"><b>West Africa</b><span>An offshore block, appraisal stage</span></div>
+      <div class="fact"><b>Eastern Mediterranean</b><span>A gas interest held with partners</span></div>
+      <div class="fact"><b>Southeast Asia</b><span>A production-sharing interest</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-grid"><div><h2>What we do</h2><ul><li><a href="/oil-company-demo/what-we-do/">Overview</a></li>
+<li><a href="/oil-company-demo/what-we-do/upstream.html">Upstream</a></li>
+<li><a href="/oil-company-demo/what-we-do/products.html">Products</a></li></ul></div><div><h2>Sustainability</h2><ul><li><a href="/oil-company-demo/sustainability/">Overview</a></li>
+<li><a href="/oil-company-demo/sustainability/#methane">Methane and flaring</a></li>
+<li><a href="/oil-company-demo/sustainability/#water">Water</a></li></ul></div><div><h2>Investors</h2><ul><li><a href="/oil-company-demo/investors/">Overview</a></li>
+<li><a href="/oil-company-demo/investors/#results">Results</a></li>
+<li><a href="/oil-company-demo/investors/#reports">Reports</a></li></ul></div><div><h2>News and careers</h2><ul><li><a href="/oil-company-demo/newsroom/">Newsroom</a></li>
+<li><a href="/oil-company-demo/careers/">Careers</a></li></ul></div><div><h2>About</h2><ul><li><a href="/oil-company-demo/about/">The company</a></li>
+<li><a href="/oil-company-demo/about/#contact">Contact</a></li>
+<li><a href="/oil-company-demo/credits/">Photo credits</a></li></ul></div></div>
+  <div class="foot-base">
+    <p>© 2026 Harrow Basin Energy Company. A fictional company used as a website concept by Martial Systems LLC, operating as Martial Web Studios. All rights reserved. Photographs remain under their own licenses; see <a href="/oil-company-demo/credits/">credits</a>.</p>
+    <p>United States · English</p>
+  </div>
+</footer>
+<script>(function () {
+  var head = document.querySelector(".site-head");
+  var btn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("nav");
+  var localeBtn = document.querySelector(".locale");
+  var localePanel = document.querySelector(".locale-panel");
+
+  function setHeadH() {
+    if (head) document.documentElement.style.setProperty("--head-h", head.offsetHeight + "px");
+  }
+  setHeadH();
+  window.addEventListener("resize", setHeadH);
+
+  function closeAllMega() {
+    document.querySelectorAll(".nav-item.open").forEach(function (el) {
+      el.classList.remove("open");
+      var t = el.querySelector(".nav-top");
+      if (t && t.tagName === "BUTTON") t.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  if (btn && nav) {
+    btn.addEventListener("click", function () {
+      var open = document.body.classList.toggle("nav-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Close" : "Menu";
+      if (!open) closeAllMega();
+    });
+  }
+
+  document.querySelectorAll(".nav-item > .nav-top").forEach(function (top) {
+    if (top.tagName !== "BUTTON") return;
+    top.addEventListener("click", function (e) {
+      var item = top.parentElement;
+      var was = item.classList.contains("open");
+      closeAllMega();
+      if (!was) {
+        item.classList.add("open");
+        top.setAttribute("aria-expanded", "true");
+      }
+      e.preventDefault();
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeAllMega();
+      if (localePanel) localePanel.classList.remove("open");
+      if (localeBtn) localeBtn.setAttribute("aria-expanded", "false");
+      if (document.body.classList.contains("nav-open") && btn) btn.click();
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".nav-item")) closeAllMega();
+    if (localePanel && localeBtn && !e.target.closest(".head-tools")) {
+      localePanel.classList.remove("open");
+      localeBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  if (localeBtn && localePanel) {
+    localeBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = localePanel.classList.toggle("open");
+      localeBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  document.querySelectorAll("form[data-demo-form]").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      form.hidden = true;
+      var ok = form.parentElement.querySelector(".ok");
+      if (ok) ok.style.display = "block";
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var p=document.querySelector(".locale-panel");
+  if(p) p.removeAttribute("hidden");
+})();
+</script>
+</body>
+</html>
