@@ -55,6 +55,8 @@ a:hover{color:var(--accent-2)}
 .demo-note a{color:#c9d3da;white-space:nowrap}
 
 /* Header */
+html{scroll-padding-top:var(--sticky-offset, 8.25rem)}
+[id]{scroll-margin-top:var(--sticky-offset, 8.25rem)}
 .site-head{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
 .head-bar{
   display:flex;align-items:center;gap:20px;
@@ -431,7 +433,7 @@ textarea{min-height:120px;resize:vertical}
 <source type="image/avif" srcset="/oil-company-demo/img/dusk-1920.avif 1920w, /oil-company-demo/img/dusk-1280.avif 1280w, /oil-company-demo/img/dusk-800.avif 800w" sizes="100vw">
 <source type="image/webp" srcset="/oil-company-demo/img/dusk-1920.webp 1920w, /oil-company-demo/img/dusk-1280.webp 1280w, /oil-company-demo/img/dusk-800.webp 800w" sizes="100vw">
 <img src="/oil-company-demo/img/dusk-1920.webp" alt="" width="1920" height="960" fetchpriority="high" decoding="sync">
-</picture></div><div class="hero-inner"><p class="kicker">Shareholder information</p><h1>Investors</h1><p class="lead">Sample results, a sample dividend, and a sample share quotation. Harrow Basin Energy is not a real listed company.</p></div></section>
+</picture></div><div class="hero-inner"><p class="kicker">Shareholder information</p><h1 data-link-target="Overview, Investors">Investors</h1><p class="lead">Sample results, a sample dividend, and a sample share quotation. Harrow Basin Energy is not a real listed company.</p></div></section>
 
 <div class="ticker" role="region" aria-label="Sample share quotation">
   <div class="inner">
@@ -444,7 +446,8 @@ textarea{min-height:120px;resize:vertical}
 </div>
 <section class="sec" id="results">
   <div class="wrap">
-    <h2>Third quarter 2026</h2>
+    <h2>Results</h2>
+    <p>Third quarter 2026, sample figures.</p>
     <p class="intro">These figures are invented for this website. They are not earnings of a real company.</p>
     <div class="table-wrap">
       <table>
@@ -469,9 +472,9 @@ textarea{min-height:120px;resize:vertical}
       <p>The titles below are samples. There are no files behind them; this is a website concept.</p>
       <ul class="reports">
         <li><a href="/oil-company-demo/newsroom/results-3q.html">Third-quarter 2026 results <small>18 Nov 2026</small></a></li>
-        <li><a href="/oil-company-demo/investors/">Annual report 2026 − 1 <small>Sample, not a file</small></a></li>
-        <li><a href="/oil-company-demo/sustainability/">Sustainability report 2026 − 1 <small>Sample, not a file</small></a></li>
-        <li><a href="/oil-company-demo/investors/">Form 10-K 2026 − 1 <small>Sample, not a file</small></a></li>
+        <li>Annual report 2026-1 <small>Sample, not a file</small></li>
+        <li>Sustainability report 2026-1 <small>Sample, not a file</small></li>
+        <li>Form 10-K 2026-1 <small>Sample, not a file</small></li>
       </ul>
     </div>
     <div>

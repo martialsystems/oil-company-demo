@@ -44,6 +44,8 @@ a:hover{color:var(--accent-2)}
 .demo-note a{color:#c9d3da;white-space:nowrap}
 
 /* Header */
+html{scroll-padding-top:var(--sticky-offset, 8.25rem)}
+[id]{scroll-margin-top:var(--sticky-offset, 8.25rem)}
 .site-head{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
 .head-bar{
   display:flex;align-items:center;gap:20px;

@@ -237,7 +237,10 @@ def hero(name, title, lead=None, kicker=None, ctas=None, page=False, pri=False):
     inner = []
     if kicker:
         inner.append(f'<p class="kicker">{esc(kicker)}</p>')
-    inner.append(f"<h1>{esc(title)}</h1>")
+    targets = title
+    if title in ("What we do", "Sustainability", "Investors"):
+        targets = "Overview, " + title
+    inner.append(f'<h1 data-link-target="{esc(targets)}">{esc(title)}</h1>')
     if lead:
         inner.append(f'<p class="lead">{esc(lead)}</p>')
     if ctas:
@@ -532,7 +535,8 @@ def investors():
 {ticker()}
 <section class="sec" id="results">
   <div class="wrap">
-    <h2>Third quarter {YEAR}</h2>
+    <h2>Results</h2>
+    <p>Third quarter {YEAR}, sample figures.</p>
     <p class="intro">These figures are invented for this website. They are not earnings of a real company.</p>
     <div class="table-wrap">
       <table>
@@ -557,9 +561,9 @@ def investors():
       <p>The titles below are samples. There are no files behind them; this is a website concept.</p>
       <ul class="reports">
         <li><a href="{ROOT}/newsroom/results-3q.html">Third-quarter {YEAR} results <small>18 Nov {YEAR}</small></a></li>
-        <li><a href="{ROOT}/investors/">Annual report {YEAR} − 1 <small>Sample, not a file</small></a></li>
-        <li><a href="{ROOT}/sustainability/">Sustainability report {YEAR} − 1 <small>Sample, not a file</small></a></li>
-        <li><a href="{ROOT}/investors/">Form 10-K {YEAR} − 1 <small>Sample, not a file</small></a></li>
+        <li>Annual report {YEAR}-1 <small>Sample, not a file</small></li>
+        <li>Sustainability report {YEAR}-1 <small>Sample, not a file</small></li>
+        <li>Form 10-K {YEAR}-1 <small>Sample, not a file</small></li>
       </ul>
     </div>
     <div>

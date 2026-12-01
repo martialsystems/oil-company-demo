@@ -5,7 +5,7 @@ ARTICLES = [
         'slug': 'results-3q',
         'date': '18 November 2026',
         'iso': '2026-11-18',
-        'title': 'Third-quarter earnings of $2.1 billion',
+        'title': 'Third-quarter 2026 results',
         'img': 'channel',
         'img_alt': 'Storage tanks and docks along a ship channel.',
         'category': 'Investors',

@@ -55,6 +55,8 @@ a:hover{color:var(--accent-2)}
 .demo-note a{color:#c9d3da;white-space:nowrap}
 
 /* Header */
+html{scroll-padding-top:var(--sticky-offset, 8.25rem)}
+[id]{scroll-margin-top:var(--sticky-offset, 8.25rem)}
 .site-head{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
 .head-bar{
   display:flex;align-items:center;gap:20px;
@@ -431,7 +433,7 @@ textarea{min-height:120px;resize:vertical}
 <source type="image/avif" srcset="/oil-company-demo/img/tanks-1920.avif 1920w, /oil-company-demo/img/tanks-1280.avif 1280w, /oil-company-demo/img/tanks-800.avif 800w" sizes="100vw">
 <source type="image/webp" srcset="/oil-company-demo/img/tanks-1920.webp 1920w, /oil-company-demo/img/tanks-1280.webp 1280w, /oil-company-demo/img/tanks-800.webp 800w" sizes="100vw">
 <img src="/oil-company-demo/img/tanks-1920.webp" alt="" width="1920" height="960" fetchpriority="high" decoding="sync">
-</picture></div><div class="hero-inner"><p class="kicker">Our businesses</p><h1>What we do</h1><p class="lead">Three lines of work: producing oil and gas, making fuels and feedstocks, and moving natural gas and LNG.</p></div></section>
+</picture></div><div class="hero-inner"><p class="kicker">Our businesses</p><h1 data-link-target="Overview, What we do">What we do</h1><p class="lead">Three lines of work: producing oil and gas, making fuels and feedstocks, and moving natural gas and LNG.</p></div></section>
 <section class="sec">
   <div class="wrap">
     <div class="tiles">
