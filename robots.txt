@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://martialsystems.github.io/oil-company-demo/sitemap.xml

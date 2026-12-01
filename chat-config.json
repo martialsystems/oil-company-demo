@@ -1,0 +1,69 @@
+{
+  "business": "Harrow Basin Energy",
+  "greeting": "Hi. I can help with office hours, the incident line, operations, jobs and mineral-owner questions. This is a demo site for a fictional company, so I cannot reach a real office.",
+  "notice": "This chat is a demo. For a real spill you would call the company's 24-hour line. If someone is hurt, call 911.",
+  "phoneOnly": true,
+  "fallback": "I'm not sure about that one. Leave your name and number below and, on a live site, the Calder Flat office would call you back, or call (432) 555-0140.",
+  "leadAsk": "On a live site the office can call you back. Leave your name and phone number below. Please don't include account numbers or a Social Security number.",
+  "leadThanks": "Thanks{name}. On the live site, the Calder Flat office would get your name and number and call back during office hours. On this demo, nothing was sent.",
+  "answers": [
+    {
+      "priority": true,
+      "k": ["911", "hurt", "injured", "ambulance", "unconscious", "not breathing", "heart attack", "suicid", "kill myself", "crisis"],
+      "a": "If someone is hurt or this is a medical emergency, call 911 now. After that, a live Harrow Basin site would also want the incident line at (432) 555-0199. On this demo that number is a sample and does not reach a control room."
+    },
+    {
+      "priority": true,
+      "k": ["spill", "leak", "release", "blowout", "well control", "well-control", "gas smell", "smell gas", "fire", "flare out", "incident", "emergency", "hazard"],
+      "a": "For a spill, leak, fire or unsafe condition on a Harrow Basin location, call the 24-hour incident line at (432) 555-0199. If someone is hurt, call 911 first. On this demo the number is a sample and does not reach a real control room."
+    },
+    {
+      "k": ["hour", "open", "close", "office hours", "saturday", "sunday", "weekend", "when are you"],
+      "a": "The Calder Flat office is open Monday to Friday, 8:00 AM to 5:00 PM, America/Chicago. It is closed Saturday and Sunday. The incident line at (432) 555-0199 is answered 24 hours."
+    },
+    {
+      "k": ["phone", "call", "number", "telephone", "fax"],
+      "a": "The office number is (432) 555-0140. The 24-hour incident line is (432) 555-0199. Both are sample numbers on this demo."
+    },
+    {
+      "k": ["address", "where are you", "office", "directions", "depot", "visit", "calder flat", "headquarters", "located"],
+      "a": "The office is at 118 W. Depot Street, Calder Flat, TX 79700. Calder Flat is a fictional town, written as if it sat west of Midland. The Reed House yard is about 28 miles west of the office and is not a public walk-in office."
+    },
+    {
+      "k": ["mineral", "royalty", "division order", "division-order", "owner", "lease name", "landman", "land department", "check stub", "interest"],
+      "a": "Call the office at (432) 555-0140 during office hours and ask for land. Have the lease name or owner number if you have one. Please don't put a Social Security number or bank account in this chat. See [the contact page](./contact.html)."
+    },
+    {
+      "k": ["operate", "operations", "where do you drill", "permian", "delaware", "midland basin", "well", "acreage", "asset", "reed house", "watchman", "pencilweed"],
+      "a": "In this demo, Harrow Basin operates in the Delaware Basin at Reed House Draw and Watchman Flats, and in the Midland Basin at South Pencilweed. Completions are described as Wolfcamp and Bone Spring horizontals. The areas and well counts are fictional. See [operations](./operations.html)."
+    },
+    {
+      "k": ["production", "boe", "barrels", "how much", "output", "volume", "24,800", "24800"],
+      "a": "The sample figure on this demo is 24,800 barrels of oil equivalent a day, net, from 186 producing wells, about 70 percent oil. Those numbers are made up for the layout. See [the home page](./)."
+    },
+    {
+      "k": ["job", "career", "hiring", "opening", "apply", "application", "pumper", "lease operator", "roustabout", "engineer", "work for", "employment"],
+      "a": "The careers page lists sample openings: lease operator, roustabout, production engineer, HSE specialist, land technician and accountant. The form on that page does not send anything on this demo. See [careers](./careers.html)."
+    },
+    {
+      "k": ["safety", "trir", "incident rate", "hse", "environment", "produced water", "flaring", "flare", "spill rate", "stop work", "stop-work"],
+      "a": "The sample 2025 TRIR on this demo is 0.41, with produced water reuse at 93 percent and routine flaring at 0.8 percent of produced gas. Anyone on a location can stop a job. Those figures are fictional. See [safety and land](./safety.html)."
+    },
+    {
+      "k": ["real", "fictional", "fake", "demo", "made up", "portfolio", "who built", "martial"],
+      "a": "This is a demo website for a fictional company, built as a portfolio piece by Martial Web Studios. Harrow Basin Energy and Calder Flat are not real. The photographs are real and are credited on the pages where they appear."
+    },
+    {
+      "k": ["vendor", "delivery", "contractor", "truck", "invoice", "bid"],
+      "a": "Vendors and deliveries should start with a call to the Depot Street office at (432) 555-0140. The Reed House yard does not take walk-in visitors. On this demo the number is a sample."
+    },
+    {
+      "k": ["gas station", "gasoline", "petrol", "diesel", "retail", "refinery", "fuel price"],
+      "a": "Harrow Basin produces oil and gas and sells to third-party gatherers and purchasers. It does not run a refinery or sell retail gasoline, so it can't help with a fuel price."
+    },
+    {
+      "k": ["founded", "started", "history", "who owns", "private", "family", "1987", "about"],
+      "a": "In this demo the company was started in 1987 in Calder Flat and is still privately held. About 412 people work here, 280 of them in the field. See [the home page](./)."
+    }
+  ]
+}

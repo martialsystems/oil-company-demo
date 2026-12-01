@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#1b2a38"/>
+  <rect x="1" y="1" width="30" height="30" fill="none" stroke="#c9b194" stroke-width="1"/>
+  <text x="16" y="21" text-anchor="middle" font-family="ui-sans-serif,system-ui,Arial,sans-serif" font-size="11" font-weight="700" fill="#f3efe6" letter-spacing="0.5">HB</text>
+</svg>
