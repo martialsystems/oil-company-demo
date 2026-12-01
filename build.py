@@ -3,6 +3,7 @@
 from pathlib import Path
 import html as htmlmod
 import shutil
+from articles import ARTICLES
 
 ROOT = "/oil-company-demo"
 HERE = Path(__file__).resolve().parent
@@ -29,7 +30,7 @@ def srcset(name, widths, ext):
 def pic(name, alt, widths, sizes, lazy=True, pri=False, kind="wide", img_attr=""):
     w0 = widths[0]
     w, h = dims(w0, kind)
-    loading = ' fetchpriority="high" decoding="async"' if pri else ' loading="lazy" decoding="async"'
+    loading = ' fetchpriority="high" decoding="sync"' if pri else ' loading="lazy" decoding="async"'
     if not lazy and not pri:
         loading = " decoding=async"
     return (
@@ -108,7 +109,7 @@ NAV = [
         "links": [
             (f"{ROOT}/about/", "The company", "History, offices, and how to reach us."),
             (f"{ROOT}/about/#contact", "Contact", "Headquarters, phones, and a message form."),
-            (f"{ROOT}/credits/", "Photo credits", "Licences for the photographs on this site."),
+            (f"{ROOT}/credits/", "Photo credits", "Licenses for the photographs on this site."),
         ],
     },
 ]
@@ -122,10 +123,11 @@ def header(path):
         links = item.get("links")
         if links:
             feat_name, feat_alt = item["feat"]
-            lis = "\n".join(
-                f'<li><a href="{href}">{esc(lab)}<small>{esc(sub)}</small></a></li>'
-                for href, lab, sub in links
-            )
+            lis = []
+            for href, lab, sub in links:
+                cur = ' aria-current="page"' if href.rstrip("/") == path.rstrip("/") else ""
+                lis.append(f'<li><a href="{href}"{cur}>{esc(lab)}<small>{esc(sub)}</small></a></li>')
+            lis = "\n".join(lis)
             items.append(
                 f"""<div class="nav-item">
   <button class="nav-top" type="button" aria-expanded="false"{cur}>{esc(item['label'])}<span class="chev" aria-hidden="true"></span></button>
@@ -214,7 +216,18 @@ def footer():
 # in header. Let me fix header to not use hidden, CSS handles it.
 
 
-def page(title, desc, path, body, extra=""):
+def preload_hero(name, widths=None, sizes="100vw"):
+    widths = widths or WIDE
+    return (
+        f'<link rel="preload" as="image" type="image/avif" '
+        f'href="{ROOT}/img/{name}-{widths[0]}.avif" '
+        f'imagesrcset="{srcset(name, widths, "avif")}" imagesizes="{sizes}" fetchpriority="high">\n'
+    )
+
+
+def page(title, desc, path, body, extra="", hero_img=None):
+    if hero_img:
+        extra = preload_hero(hero_img) + extra
     return head(title, desc, path, extra) + header(f"{ROOT}/" + path) + body + footer()
 
 
@@ -248,30 +261,19 @@ def tile(href, name, title, text):
 </a>"""
 
 
-NEWS = [
-    ("results-3q", "18 November 2026", "Third-quarter earnings of $2.1 billion", "channel",
-     "Sample figures. Net income was $2.1 billion on revenue of $14.6 billion. Cash from operations was $4.0 billion. The board declared a quarterly dividend of $0.42 a share."),
-    ("permian-wells", "4 November 2026", "Fourteen new wells brought on in Reed House Draw", "andrews",
-     "The Permian program finished fourteen wells in Reed House Draw during October. Early rates are in line with the year’s plan. These are sample operating notes."),
-    ("gulf-turnaround", "21 October 2026", "Gulf Coast plant turnaround finished on schedule", "tanks",
-     "The planned turnaround at the Gulf Coast manufacturing site finished in twenty-two days. Units are back on line. Sample notice."),
-    ("cfo", "8 October 2026", "Board names interim chief financial officer", "dusk",
-     "The board has named Dana Ellison, currently controller, as interim chief financial officer while a search is under way. This appointment is fictional, for this demo."),
-    ("methane-survey", "19 September 2026", "Methane survey completed on Midland Basin positions", "midland",
-     "A third-party aerial survey of Midland Basin positions is complete. Findings will go into the next sustainability report. Sample notice."),
-    ("scholarship", "2 September 2026", "Calder Flat scholarship fund opens 2027 applications", "pronghorn",
-     "The company fund in Calder Flat, Texas, where Harrow Basin started, is taking applications for the 2027 school year. Sample notice."),
-]
+def article_url(slug):
+    return f"{ROOT}/newsroom/{slug}.html"
 
 
-def news_grid(items, limit=3):
+def news_grid(items, limit=6):
     cards = []
-    for slug, date, title, img, _ in items[:limit]:
+    for a in items[:limit]:
         cards.append(
-            f"""<a href="{ROOT}/newsroom/#{slug}">
-  {pic(img, "", CARD, SZ_TILE, kind="card")}
-  <time datetime="{date[-4:]}-{ {'November':'11','October':'10','September':'09'}[date.split()[1]] }-{date.split()[0].zfill(2)}">{esc(date)}</time>
-  <h3>{esc(title)}</h3>
+            f"""<a href="{article_url(a["slug"])}">
+  {pic(a["img"], "", CARD, SZ_TILE, kind="card")}
+  <span class="cat">{esc(a["category"])}</span>
+  <time datetime="{esc(a["iso"])}">{esc(a["date"])}</time>
+  <h3>{esc(a["title"])}</h3>
 </a>"""
         )
     return f'<div class="news">{"".join(cards)}</div>'
@@ -316,16 +318,20 @@ def home():
   </div>
 </section>
 <section class="sec navy">
-  <div class="wrap">
-    <p class="kicker">At a glance</p>
-    <h2>A West Texas producer that grew into a larger company.</h2>
-    <p class="intro">Harrow Basin started in Calder Flat, Texas, in 1987. It is now based in Houston and works in twelve countries. The figures below are samples, for this website only.</p>
-    <div class="stats">
-      <div class="stat"><b>1.8 million</b><span>barrels of oil equivalent a day, net</span></div>
-      <div class="stat"><b>12 countries</b><span>with producing or manufacturing positions</span></div>
-      <div class="stat"><b>28,000 people</b><span>on the payroll at year-end</span></div>
+  <div class="wrap glance">
+    <div class="glance-copy">
+      <p class="kicker">At a glance</p>
+      <h2>A West Texas producer that grew into a larger company.</h2>
+      <p class="intro">Harrow Basin started in Calder Flat, Texas, in 1987. It is now based in Houston and works in twelve countries. The figures are samples, for this website only.</p>
     </div>
-    <p class="caption">Sample figures. Not live operating data.</p>
+    <div class="glance-stats">
+      <div class="stats">
+        <div class="stat"><b>1.8 million</b><span>barrels of oil equivalent a day, net</span></div>
+        <div class="stat"><b>12 countries</b><span>with producing or manufacturing positions</span></div>
+        <div class="stat"><b>28,000 people</b><span>on the payroll at year-end</span></div>
+      </div>
+      <p class="caption">Sample figures. Not live operating data.</p>
+    </div>
   </div>
 </section>
 <section class="band-photo">
@@ -342,7 +348,7 @@ def home():
       <h2>Latest news and information</h2>
       <a class="more" href="{ROOT}/newsroom/">Newsroom</a>
     </div>
-    {news_grid(NEWS, 3)}
+    {news_grid(ARTICLES, 3)}
   </div>
 </section>
 </main>
@@ -353,6 +359,7 @@ def home():
         "",
         body,
         jsonld(),
+        hero_img="channel",
     )
 
 
@@ -375,7 +382,7 @@ def what_we_do():
 """
     return page("What we do | Harrow Basin Energy",
                 "Upstream oil and gas, Gulf Coast products, and LNG. A fictional integrated energy company.",
-                "what-we-do/", body)
+                "what-we-do/", body, hero_img="tanks")
 
 
 def upstream():
@@ -434,7 +441,7 @@ def upstream():
 """
     return page("Upstream | Harrow Basin Energy",
                 "Permian Basin, Gulf of Mexico, and international oil and gas production. Fictional company, sample figures.",
-                "what-we-do/upstream.html", body)
+                "what-we-do/upstream.html", body, hero_img="midland")
 
 
 def products():
@@ -471,7 +478,7 @@ def products():
 """
     return page("Products | Harrow Basin Energy",
                 "Gulf Coast fuels and feedstocks, natural gas, and LNG. Fictional company, sample figures.",
-                "what-we-do/products.html", body)
+                "what-we-do/products.html", body, hero_img="tanks")
 
 
 def sustainability():
@@ -513,7 +520,7 @@ def sustainability():
 """
     return page("Sustainability | Harrow Basin Energy",
                 "Methane, flaring, water, and safety. Sample figures for a fictional energy company.",
-                "sustainability/", body)
+                "sustainability/", body, hero_img="pronghorn")
 
 
 def investors():
@@ -549,7 +556,7 @@ def investors():
       <h2>Reports</h2>
       <p>The titles below are samples. There are no files behind them; this is a website concept.</p>
       <ul class="reports">
-        <li><a href="{ROOT}/newsroom/#results-3q">Third-quarter {YEAR} results <small>18 Nov {YEAR}</small></a></li>
+        <li><a href="{ROOT}/newsroom/results-3q.html">Third-quarter {YEAR} results <small>18 Nov {YEAR}</small></a></li>
         <li><a href="{ROOT}/investors/">Annual report {YEAR} − 1 <small>Sample, not a file</small></a></li>
         <li><a href="{ROOT}/sustainability/">Sustainability report {YEAR} − 1 <small>Sample, not a file</small></a></li>
         <li><a href="{ROOT}/investors/">Form 10-K {YEAR} − 1 <small>Sample, not a file</small></a></li>
@@ -571,19 +578,10 @@ def investors():
 """
     return page("Investors | Harrow Basin Energy",
                 "Sample earnings, dividend, and share quotation for a fictional energy company. Not a real listing.",
-                "investors/", body)
+                "investors/", body, hero_img="dusk")
 
 
 def newsroom():
-    releases = []
-    for slug, date, title, img, text in NEWS:
-        releases.append(
-            f"""<article class="release" id="{slug}">
-  <time>{esc(date)}</time>
-  <h3>{esc(title)}</h3>
-  <p>{esc(text)}</p>
-</article>"""
-        )
     body = f"""
 <main id="main">
 {hero("channel","Newsroom",
@@ -591,20 +589,15 @@ def newsroom():
       kicker="News", page=True, pri=True)}
 <section class="sec">
   <div class="wrap">
-    {news_grid(NEWS, 6)}
-  </div>
-</section>
-<section class="sec band">
-  <div class="wrap">
-    <h2>Releases</h2>
-    {''.join(releases)}
+    <p class="intro">Each item is a full sample article. Categories mark the kind of note. All of it is fictional.</p>
+    {news_grid(ARTICLES, 6)}
   </div>
 </section>
 </main>
 """
     return page("Newsroom | Harrow Basin Energy",
                 "Sample press releases and operating notes for a fictional energy company.",
-                "newsroom/", body)
+                "newsroom/", body, hero_img="channel")
 
 
 def careers():
@@ -655,7 +648,7 @@ def careers():
 """
     return page("Careers | Harrow Basin Energy",
                 "Sample jobs at a fictional energy company. Applications on this page are not sent.",
-                "careers/", body)
+                "careers/", body, hero_img="twilight")
 
 
 def about():
@@ -710,7 +703,7 @@ def about():
 """
     return page("About | Harrow Basin Energy",
                 "History and contact details for Harrow Basin Energy, a fictional integrated energy company based in Houston.",
-                "about/", body)
+                "about/", body, hero_img="twilight")
 
 
 def credits():
@@ -778,6 +771,61 @@ def not_found():
                 "404.html", body, extra)
 
 
+def related_articles(art, n=3):
+    same = [x for x in ARTICLES if x["slug"] != art["slug"] and x["category"] == art["category"]]
+    other = [x for x in ARTICLES if x["slug"] != art["slug"] and x["category"] != art["category"]]
+    return (same + other)[:n]
+
+
+def article_page(art):
+    paras = [f"<p>{esc(p)}</p>" for p in art["body"]]
+    insert_at = 2 if len(paras) > 2 else 1
+    pull = (
+        f'<blockquote class="pull">{esc(art["quote"])}'
+        f'<cite>{esc(art["cite"])}</cite></blockquote>'
+    )
+    paras.insert(insert_at, pull)
+    related = news_grid(related_articles(art), 3)
+    body = f"""
+<main id="main">
+  <article>
+    <div class="wrap article-head">
+      <p class="cat">{esc(art["category"])}</p>
+      <h1>{esc(art["title"])}</h1>
+      <p class="dateline">{esc(art["date"])}</p>
+      <p class="note">This article was written for a fictional company, as a website concept. The figures and people in it are samples.</p>
+    </div>
+    <div class="wrap article-photo">{pic(art["img"], art["img_alt"], WIDE, "(min-width: 1360px) 1360px, 100vw", lazy=False, pri=True)}</div>
+    <div class="wrap">
+      <div class="article-body">
+        {''.join(paras)}
+      </div>
+      <div class="article-tools">
+        <a class="btn line" href="{ROOT}/newsroom/">Back to the newsroom</a>
+        <button class="btn solid" type="button" data-copy-link>Copy link</button>
+      </div>
+    </div>
+  </article>
+  <section class="sec band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Related</h2>
+        <a class="more" href="{ROOT}/newsroom/">All news</a>
+      </div>
+      {related}
+    </div>
+  </section>
+</main>
+"""
+    return page(
+        f"{art['title']} | Harrow Basin Energy",
+        art["summary"],
+        f"newsroom/{art['slug']}.html",
+        body,
+        extra=preload_hero(art["img"], sizes="(min-width: 1360px) 1360px, 100vw"),
+    )
+
+
 PAGES = {
     "index.html": home,
     "what-we-do/index.html": what_we_do,
@@ -801,6 +849,12 @@ SITEMAP_PATHS = [
     "sustainability/",
     "investors/",
     "newsroom/",
+    "newsroom/results-3q.html",
+    "newsroom/permian-wells.html",
+    "newsroom/gulf-turnaround.html",
+    "newsroom/interim-cfo.html",
+    "newsroom/methane-survey.html",
+    "newsroom/scholarship.html",
     "careers/",
     "about/",
     "credits/",
@@ -839,7 +893,10 @@ def main():
             print("removed", name)
 
     write_support()
-    for rel, fn in PAGES.items():
+    pages = dict(PAGES)
+    for art in ARTICLES:
+        pages[f"newsroom/{art['slug']}.html"] = (lambda a=art: article_page(a))
+    for rel, fn in pages.items():
         dest = HERE / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         html = fn()

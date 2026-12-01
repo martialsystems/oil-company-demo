@@ -67,6 +67,41 @@
     });
   }
 
+  function pathOf(href) {
+    try {
+      var u = new URL(href, location.href);
+      var path = u.pathname.replace(/\/+$/, "") || "/";
+      if (path.endsWith("/index.html")) path = path.slice(0, -11).replace(/\/+$/, "") || "/";
+      return { origin: u.origin, path: path, search: u.search, hash: u.hash };
+    } catch (err) {
+      return null;
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    var to = pathOf(a.getAttribute("href"));
+    if (!to || to.origin !== location.origin) return;
+    var here = pathOf(location.href);
+    if (to.path === here.path && to.search === here.search) {
+      e.preventDefault();
+      if (to.hash && to.hash !== location.hash) {
+        location.hash = to.hash;
+      }
+    }
+  });
+  document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var url = location.href;
+      var done = function () { btn.textContent = "Link copied"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { btn.textContent = url; });
+      } else {
+        done();
+      }
+    });
+  });
+
   document.querySelectorAll("form[data-demo-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();

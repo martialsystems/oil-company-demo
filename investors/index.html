@@ -21,7 +21,7 @@
   --accent:#8f2f14;
   --accent-2:#b84a28;
   --up:#2a7a4f;
-  --max:1180px;
+  --max:1360px;
   --wide:1360px;
   --font:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
@@ -58,7 +58,7 @@ a:hover{color:var(--accent-2)}
 .site-head{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
 .head-bar{
   display:flex;align-items:center;gap:20px;
-  width:min(100% - 32px,var(--wide));
+  width:min(100% - 40px,var(--wide));
   margin-inline:auto;
   min-height:72px;
 }
@@ -122,30 +122,48 @@ body.nav-open{overflow:hidden}
 /* Hero */
 .hero{
   position:relative;color:#fff;background:var(--navy);
-  min-height:min(86vh,720px);display:flex;align-items:flex-end;
+  min-height:min(86vh,720px);display:flex;align-items:flex-end;overflow:hidden;
 }
 .hero.page{min-height:min(52vh,420px)}
 .hero .bg, .hero .bg img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 }
 .hero .bg picture{position:absolute;inset:0;display:block;width:100%;height:100%}
+.hero .bg,.hero .bg img,.hero .bg picture{opacity:1;transition:none;animation:none}
 .hero::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(8,19,28,.28) 0%,rgba(8,19,28,.12) 42%,rgba(8,19,28,.78) 100%);
+  background:
+    linear-gradient(90deg,rgba(8,19,28,.88) 0%,rgba(8,19,28,.74) 26%,rgba(8,19,28,.42) 50%,rgba(8,19,28,.14) 76%,rgba(8,19,28,.22) 100%),
+    linear-gradient(180deg,rgba(8,19,28,.4) 0%,rgba(8,19,28,.12) 38%,rgba(8,19,28,.5) 70%,rgba(8,19,28,.84) 100%);
 }
-.hero-inner{position:relative;z-index:1;width:min(100% - 40px,var(--max));margin:0 auto;padding:0 0 72px}
+.hero-inner{position:relative;z-index:1;isolation:isolate;width:min(100% - 40px,var(--wide));margin:0 auto;padding:0 0 72px}
+.hero-inner::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:-48px;top:-36px;bottom:-56px;width:min(46rem,92%);
+  background:radial-gradient(120% 100% at 18% 70%,rgba(8,19,28,.78) 0%,rgba(8,19,28,.5) 48%,rgba(8,19,28,0) 78%);
+}
 .hero.page .hero-inner{padding-bottom:56px}
 .kicker{
   font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:650;
   margin:0 0 12px;color:#d5dde3;
 }
+.hero .kicker,.band-photo .kicker{
+  display:inline-block;color:#fff;font-weight:700;letter-spacing:.18em;
+  text-shadow:0 1px 16px rgba(0,0,0,.6);
+}
 .hero h1{
   font-size:clamp(2.25rem,5.6vw,4.5rem);
   line-height:1.05;font-weight:600;letter-spacing:-.03em;
   margin:0 0 .35em;max-width:16ch;
+  text-shadow:0 2px 22px rgba(0,0,0,.55);
 }
-.hero .lead{font-size:1.125rem;max-width:42ch;margin:0;color:#e8eef2}
+.hero .lead{
+  font-size:1.125rem;max-width:42ch;margin:0;color:#fff;font-weight:500;
+  text-shadow:0 1px 16px rgba(0,0,0,.55);
+}
 .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .btn.ghost{background:rgba(8,19,28,.35);box-shadow:0 1px 10px rgba(0,0,0,.25)}
+.hero .btn.light{box-shadow:0 1px 10px rgba(0,0,0,.25)}
 
 /* Buttons */
 .btn{
@@ -228,10 +246,10 @@ body.nav-open{overflow:hidden}
 .band-photo{position:relative;color:#fff;min-height:420px;display:flex;align-items:flex-end;background:var(--navy)}
 .band-photo .bg,.band-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .band-photo picture{position:absolute;inset:0;display:block;width:100%;height:100%}
-.band-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,19,28,.78) 0%,rgba(8,19,28,.28) 70%)}
-.band-photo .inner{position:relative;z-index:1;width:min(100% - 40px,var(--max));margin:0 auto;padding:64px 0}
-.band-photo h2{max-width:16ch;margin:0 0 12px}
-.band-photo p{max-width:38ch;margin:0;color:#e8eef2}
+.band-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,19,28,.86) 0%,rgba(8,19,28,.62) 38%,rgba(8,19,28,.2) 72%)}
+.band-photo .inner{position:relative;z-index:1;width:min(100% - 40px,var(--wide));margin:0 auto;padding:64px 0}
+.band-photo h2{max-width:16ch;margin:0 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.band-photo p{max-width:38ch;margin:0;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.5)}
 
 /* Cards / lists */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
@@ -288,6 +306,31 @@ textarea{min-height:120px;resize:vertical}
 }
 .foot-base a{color:#c5d0d8}
 
+
+/* At a glance */
+.glance{display:grid;grid-template-columns:minmax(16rem,1fr) minmax(16rem,1fr);gap:40px 72px;align-items:end}
+.glance-copy h2{margin-bottom:16px;max-width:18ch}
+.glance-copy .intro{margin-bottom:0;max-width:44ch}
+.glance .stats{grid-template-columns:1fr;border-top:0}
+.glance .stat{border-right:0;border-top:1px solid #2a3c4a;padding:16px 0}
+.glance .stat:first-child{padding-top:0;border-top:0}
+.glance .caption{margin-top:16px}
+
+/* Articles */
+.article-head{padding:48px 0 24px}
+.article-head h1{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.15;letter-spacing:-.03em;font-weight:600;margin:8px 0 16px;max-width:22ch}
+.cat{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0}
+.dateline{margin:0;color:var(--muted);font-size:14px;font-weight:650}
+.article-photo{margin:0 auto 36px}
+.article-photo img{width:100%;height:min(52vh,520px);object-fit:cover;background:var(--band)}
+.article-body{max-width:42rem;padding-bottom:24px}
+.article-body p{margin:0 0 1.15em;color:var(--ink-2);font-size:1.05rem}
+.article-body p:last-child{margin-bottom:0}
+.pull{margin:2em 0;padding:8px 0 8px 22px;border-left:3px solid var(--accent);font-size:1.25rem;line-height:1.4;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.pull cite{display:block;margin-top:10px;font-size:14px;font-style:normal;font-weight:500;color:var(--muted);letter-spacing:0}
+.article-tools{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:8px 0 48px;max-width:42rem}
+.article-tools .btn{cursor:pointer}
+.news .cat{display:block;margin:10px 0 0}
 /* Credits */
 .credits dt{font-weight:650;margin:18px 0 4px}
 .credits dd{margin:0 0 4px;color:var(--ink-2)}
@@ -319,7 +362,7 @@ textarea{min-height:120px;resize:vertical}
   .mega-feat{display:none}
   .mega a{color:#e8eef2;border-color:#243444}
   .mega a small{color:#9aa6b0}
-  .tiles,.news,.stats,.split,.foot-grid,.facts,.office{grid-template-columns:1fr}
+  .tiles,.news,.stats,.split,.foot-grid,.facts,.office,.glance{grid-template-columns:1fr}
   .jobs li{grid-template-columns:1fr;gap:4px}
   .hero-inner{padding-bottom:48px}
   .tile{min-height:280px}
@@ -336,6 +379,7 @@ textarea{min-height:120px;resize:vertical}
   *{transition:none!important}
 }
 </style>
+<link rel="preload" as="image" type="image/avif" href="/oil-company-demo/img/dusk-1920.avif" imagesrcset="/oil-company-demo/img/dusk-1920.avif 1920w, /oil-company-demo/img/dusk-1280.avif 1280w, /oil-company-demo/img/dusk-800.avif 800w" imagesizes="100vw" fetchpriority="high">
 
 </head>
 <body>
@@ -372,7 +416,7 @@ textarea{min-height:120px;resize:vertical}
     </div>
     <ul><li><a href="/oil-company-demo/about/">The company<small>History, offices, and how to reach us.</small></a></li>
 <li><a href="/oil-company-demo/about/#contact">Contact<small>Headquarters, phones, and a message form.</small></a></li>
-<li><a href="/oil-company-demo/credits/">Photo credits<small>Licences for the photographs on this site.</small></a></li></ul>
+<li><a href="/oil-company-demo/credits/">Photo credits<small>Licenses for the photographs on this site.</small></a></li></ul>
   </div>
 </div></nav>
     <div class="head-tools">
@@ -386,7 +430,7 @@ textarea{min-height:120px;resize:vertical}
 <section class="hero page"><div class="bg"><picture>
 <source type="image/avif" srcset="/oil-company-demo/img/dusk-1920.avif 1920w, /oil-company-demo/img/dusk-1280.avif 1280w, /oil-company-demo/img/dusk-800.avif 800w" sizes="100vw">
 <source type="image/webp" srcset="/oil-company-demo/img/dusk-1920.webp 1920w, /oil-company-demo/img/dusk-1280.webp 1280w, /oil-company-demo/img/dusk-800.webp 800w" sizes="100vw">
-<img src="/oil-company-demo/img/dusk-1920.webp" alt="" width="1920" height="960" fetchpriority="high" decoding="async">
+<img src="/oil-company-demo/img/dusk-1920.webp" alt="" width="1920" height="960" fetchpriority="high" decoding="sync">
 </picture></div><div class="hero-inner"><p class="kicker">Shareholder information</p><h1>Investors</h1><p class="lead">Sample results, a sample dividend, and a sample share quotation. Harrow Basin Energy is not a real listed company.</p></div></section>
 
 <div class="ticker" role="region" aria-label="Sample share quotation">
@@ -424,7 +468,7 @@ textarea{min-height:120px;resize:vertical}
       <h2>Reports</h2>
       <p>The titles below are samples. There are no files behind them; this is a website concept.</p>
       <ul class="reports">
-        <li><a href="/oil-company-demo/newsroom/#results-3q">Third-quarter 2026 results <small>18 Nov 2026</small></a></li>
+        <li><a href="/oil-company-demo/newsroom/results-3q.html">Third-quarter 2026 results <small>18 Nov 2026</small></a></li>
         <li><a href="/oil-company-demo/investors/">Annual report 2026 − 1 <small>Sample, not a file</small></a></li>
         <li><a href="/oil-company-demo/sustainability/">Sustainability report 2026 − 1 <small>Sample, not a file</small></a></li>
         <li><a href="/oil-company-demo/investors/">Form 10-K 2026 − 1 <small>Sample, not a file</small></a></li>
@@ -528,6 +572,41 @@ textarea{min-height:120px;resize:vertical}
       localeBtn.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
+
+  function pathOf(href) {
+    try {
+      var u = new URL(href, location.href);
+      var path = u.pathname.replace(/\/+$/, "") || "/";
+      if (path.endsWith("/index.html")) path = path.slice(0, -11).replace(/\/+$/, "") || "/";
+      return { origin: u.origin, path: path, search: u.search, hash: u.hash };
+    } catch (err) {
+      return null;
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    var to = pathOf(a.getAttribute("href"));
+    if (!to || to.origin !== location.origin) return;
+    var here = pathOf(location.href);
+    if (to.path === here.path && to.search === here.search) {
+      e.preventDefault();
+      if (to.hash && to.hash !== location.hash) {
+        location.hash = to.hash;
+      }
+    }
+  });
+  document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var url = location.href;
+      var done = function () { btn.textContent = "Link copied"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { btn.textContent = url; });
+      } else {
+        done();
+      }
+    });
+  });
 
   document.querySelectorAll("form[data-demo-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
