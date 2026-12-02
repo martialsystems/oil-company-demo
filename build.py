@@ -410,10 +410,10 @@ def upstream():
     </div>
   </div>
 </section>
-<section class="sec band" id="permian">
+<section class="sec band">
   <div class="wrap split">
     <div>
-      <h2>Permian Basin</h2>
+      <h2 id="permian">Permian Basin</h2>
       <p>This is still where most of the oil comes from. The company began here in 1987. We drill, complete, and operate our own wells, and we take care of the water that comes up with the oil.</p>
       <p>Reed House Draw and Watchman Flats sit in the Delaware Basin. South Pencilweed is in the Midland Basin. All three names are made up for this site.</p>
     </div>
@@ -425,18 +425,18 @@ def upstream():
     </div>
   </div>
 </section>
-<section class="sec" id="gulf">
+<section class="sec">
   <div class="wrap split">
     <div>
-      <h2>Gulf of Mexico</h2>
+      <h2 id="gulf">Gulf of Mexico</h2>
       <p>Offshore production is a smaller share of the total, but it is a regular part of the company. Platforms are run from Houston. The photographs on this page are of real platforms used under license; they are not Harrow Basin facilities.</p>
     </div>
     <div>{pic("holly","An offshore production platform on open water.", WIDE, SZ_HALF)}</div>
   </div>
 </section>
-<section class="sec band" id="international">
+<section class="sec band">
   <div class="wrap">
-    <h2>Outside the United States</h2>
+    <h2 id="international">Outside the United States</h2>
     <p class="intro">Sample positions are listed for this demo. None of these are real Harrow Basin assets, and the company itself is fictional.</p>
     <div class="facts">
       <div class="fact"><b>North Sea</b><span>A minority interest in a producing field</span></div>
@@ -474,10 +474,10 @@ def products():
     </div>
   </div>
 </section>
-<section class="sec band" id="lng">
+<section class="sec band">
   <div class="wrap split">
     <div>
-      <h2>Gas and LNG</h2>
+      <h2 id="lng">Gas and LNG</h2>
       <p>Natural gas from our wells moves by pipe to domestic buyers. A share is cooled and shipped as LNG. The tanker photograph on this page is a real ship at sea, used under license; it is not a Harrow Basin vessel.</p>
     </div>
     <div>{pic("tanker","An oil tanker on the horizon at sunset.", WIDE, SZ_HALF)}</div>
@@ -507,19 +507,19 @@ def sustainability():
     </div>
   </div>
 </section>
-<section class="sec band" id="methane">
+<section class="sec band">
   <div class="wrap split">
     <div>
-      <h2>Methane and flaring</h2>
+      <h2 id="methane">Methane and flaring</h2>
       <p>We survey pads from the air and on the ground, fix leaks, and cut routine flaring where pipe capacity exists. A Midland Basin survey finished in September {YEAR}. The next written report will carry the full set of sample figures.</p>
     </div>
     <div>{pic("midland","A pumpjack silhouetted at sunset in West Texas.", WIDE, SZ_HALF)}</div>
   </div>
 </section>
-<section class="sec" id="water">
+<section class="sec">
   <div class="wrap split">
     <div>
-      <h2>Water</h2>
+      <h2 id="water">Water</h2>
       <p>Oil wells in West Texas bring up a lot of water with the oil. We reuse as much of that water as we can in later completions, so we take less from fresh sources. The pronghorn photograph on this page was made on the High Plains; it is used here because it shows ordinary ground next to industrial kit, which is the setting we work in.</p>
     </div>
     <div>{pic("pronghorn","Pronghorn moving through grass near irrigation equipment.", WIDE, SZ_HALF)}</div>
@@ -539,9 +539,9 @@ def investors():
       "Sample results, a sample dividend, and a sample share quotation. Harrow Basin Energy is not a real listed company.",
       kicker="Shareholder information", page=True, pri=True)}
 {ticker()}
-<section class="sec" id="results">
+<section class="sec">
   <div class="wrap">
-    <h2>Results</h2>
+    <h2 id="results">Results</h2>
     <p>Third quarter {YEAR}, sample figures.</p>
     <p class="intro">These figures are invented for this website. They are not earnings of a real company.</p>
     <div class="table-wrap">
@@ -560,10 +560,10 @@ def investors():
     </div>
   </div>
 </section>
-<section class="sec band" id="reports">
+<section class="sec band">
   <div class="wrap split">
     <div>
-      <h2>Reports</h2>
+      <h2 id="reports">Reports</h2>
       <p>The titles below are samples. There are no files behind them; this is a website concept.</p>
       <ul class="reports">
         <li><a href="{ROOT}/newsroom/results-3q.html">Third-quarter {YEAR} results <small>18 Nov {YEAR}</small></a></li>
@@ -635,9 +635,9 @@ def careers():
     <ul class="jobs">{lis}</ul>
   </div>
 </section>
-<section class="sec band" id="apply">
+<section class="sec band">
   <div class="wrap">
-    <h2>Apply</h2>
+    <h2 id="apply">Apply</h2>
     <p class="note">This form does not send an application. It is here to show how a careers page can work.</p>
     <form data-demo-form novalidate>
       <label>Name <input name="name" required autocomplete="name"></label>
@@ -682,9 +682,9 @@ def about():
     </div>
   </div>
 </section>
-<section class="sec band" id="contact">
+<section class="sec band">
   <div class="wrap">
-    <h2>Contact</h2>
+    <h2 id="contact">Contact</h2>
     <div class="office">
       <div>
         <h3>Headquarters</h3>
