@@ -629,6 +629,10 @@ textarea{min-height:120px;resize:vertical}
       e.preventDefault();
       if (to.hash && to.hash !== location.hash) {
         location.hash = to.hash;
+      } else if (!to.hash) {
+        // Same page, no fragment (the logo): scroll to the top and drop any #fragment.
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+        window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }
     }
   });
