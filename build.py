@@ -199,7 +199,7 @@ def footer():
 <footer class="site-foot">
   <div class="foot-grid">{''.join(cols)}</div>
   <div class="foot-base">
-    <p>© {YEAR} Harrow Basin Energy Company. A fictional company used as a website concept by Martial Systems LLC, operating as Martial Web Studios. All rights reserved. Photographs remain under their own licenses; see <a href="{ROOT}/credits/">credits</a>.</p>
+    <p>© {YEAR} Harrow Basin Energy Company. A fictional company used as a website concept by <a href="https://martialsys.net/">Martial Systems</a>. All rights reserved. Photographs remain under their own licenses; see <a href="{ROOT}/credits/">credits</a>.</p>
     <p>United States · English</p>
   </div>
 </footer>
@@ -672,7 +672,7 @@ def about():
     <div>
       <h2>A short history</h2>
       <p>The first wells were drilled near Calder Flat, a fictional town in West Texas, in 1987. For years the company was a private producer in the Permian Basin. It later added Gulf of Mexico production, a Gulf Coast manufacturing site, and a handful of positions abroad.</p>
-      <p>The company, the offices, the phones, and the people named on this site are made up. It is a website concept by Martial Systems LLC, operating as Martial Web Studios.</p>
+      <p>The company, the offices, the phones, and the people named on this site are made up. It is a website concept by <a href="https://martialsys.net/">Martial Systems</a>.</p>
     </div>
     <div class="facts">
       <div class="fact"><b>1987</b><span>Founded in Calder Flat, Texas</span></div>
@@ -752,7 +752,7 @@ def credits():
     <h2>Photo credits</h2>
     <p class="intro">Photographs are self-hosted. They are used under the licenses below. They are not captioned on the pages themselves. None of the facilities shown belong to Harrow Basin Energy, which is a fictional company.</p>
     <dl class="credits">{dl}</dl>
-    <p class="note" style="margin-top:28px">This website is a concept by Martial Systems LLC, operating as Martial Web Studios. It is not affiliated with any real energy company. <a href="{ROOT}/">Back to the home page</a>.</p>
+    <p class="note" style="margin-top:28px">This website is a concept by <a href="https://martialsys.net/">Martial Systems</a>. It is not affiliated with any real energy company. <a href="{ROOT}/">Back to the home page</a>.</p>
   </div>
 </section>
 </main>

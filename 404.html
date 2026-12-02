@@ -26,14 +26,19 @@
   --font:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;height:100%}
 html,body{margin:0}
 body{
+  min-height:100%;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
   font:16px/1.5 var(--font);
   color:var(--ink);
   background:var(--paper);
   -webkit-text-size-adjust:100%;
 }
+main{flex:1 0 auto}
 img{max-width:100%;height:auto;display:block;border:0}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--accent-2)}
@@ -411,8 +416,6 @@ textarea{min-height:120px;resize:vertical}
   *{transition:none!important}
 }
 
-/* Space so a last-section hash can still reach the sticky bar */
-main{padding-bottom:min(40vh,24rem)}
 </style>
 <base href="/oil-company-demo/">
 </head>
@@ -488,7 +491,7 @@ main{padding-bottom:min(40vh,24rem)}
 <li><a href="/oil-company-demo/about/#contact">Contact</a></li>
 <li><a href="/oil-company-demo/credits/">Photo credits</a></li></ul></div></div>
   <div class="foot-base">
-    <p>© 2026 Harrow Basin Energy Company. A fictional company used as a website concept by Martial Systems LLC, operating as Martial Web Studios. All rights reserved. Photographs remain under their own licenses; see <a href="/oil-company-demo/credits/">credits</a>.</p>
+    <p>© 2026 Harrow Basin Energy Company. A fictional company used as a website concept by <a href="https://martialsys.net/">Martial Systems</a>. All rights reserved. Photographs remain under their own licenses; see <a href="/oil-company-demo/credits/">credits</a>.</p>
     <p>United States · English</p>
   </div>
 </footer>

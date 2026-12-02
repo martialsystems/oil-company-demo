@@ -1,8 +1,7 @@
 # Harrow Basin Energy
 
 A website concept for a fictional integrated energy company, designed in the
-style of a large corporate site. Built by Martial Systems LLC, operating as
-Martial Web Studios.
+style of a large corporate site. Built by [Martial Systems](https://martialsys.net/).
 
 Live: <https://martialsystems.github.io/oil-company-demo/>
 
