@@ -145,7 +145,12 @@ def header(path):
             )
     return f"""
 <header class="site-head">
-  <div class="demo-note">Fictional company · website concept. <a href="{ROOT}/credits/">Photo credits</a></div>
+  <div class="demo-note">
+    <div class="demo-note-inner">
+      <p>Fictional company · website concept. <a href="{ROOT}/credits/">Photo credits</a></p>
+      <a class="demo-built" href="https://martialsys.net/">Built by Martial Systems</a>
+    </div>
+  </div>
   <div class="head-bar">
     <a class="brand" href="{ROOT}/"><b>Harrow Basin</b><span>Energy</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>

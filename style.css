@@ -38,10 +38,34 @@ a:hover{color:var(--accent-2)}
   color:#9aa6b0;
   font-size:12px;
   line-height:1.4;
-  padding:7px 20px;
-  text-align:center;
+  padding:0;
 }
+.demo-note-inner{
+  width:min(100% - 40px,var(--wide));
+  margin-inline:auto;
+  min-height:36px;
+  padding:6px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+  flex-wrap:wrap;
+}
+.demo-note p{margin:0;flex:1 1 12rem}
 .demo-note a{color:#c9d3da;white-space:nowrap}
+.demo-built{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;margin-left:auto;
+  background:#fff;color:#08131c;
+  border:1px solid #fff;
+  text-decoration:none;
+  font-weight:700;font-size:12px;letter-spacing:.01em;line-height:1;
+  padding:6px 12px;min-height:28px;white-space:nowrap;
+}
+.demo-note a.demo-built{color:#08131c;text-decoration:none}
+.demo-note a.demo-built:hover,.demo-note a.demo-built:focus-visible{
+  background:#e8eef2;color:#08131c;border-color:#e8eef2;
+}
 
 /* Header */
 html{scroll-padding-top:var(--header-h, var(--head-h, 7rem))}
